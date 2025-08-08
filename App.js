@@ -1,20 +1,71 @@
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import SignInScreen from "./screens/SignInScreen";
+import SignUpScreen from "./screens/SignUpScreen";
+import DashboardScreen from "./screens/DashboardScreen";
+import CreateEventScreen from "./screens/CreateEventScreen";
+import FavoritesScreen from "./screens/FavoritesScreen";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <StatusBar style="light" />
+        <Stack.Navigator 
+          initialRouteName="SignIn"
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#667eea',
+            },
+            headerTintColor: '#fff',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+              fontSize: 18,
+            },
+            headerShadowVisible: false,
+          }}
+        >
+          <Stack.Screen 
+            name="SignIn" 
+            component={SignInScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen 
+            name="SignUp" 
+            component={SignUpScreen}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen 
+            name="Dashboard" 
+            component={DashboardScreen} 
+            options={{ 
+              headerShown: false,
+              gestureEnabled: false
+            }} 
+          />
+          <Stack.Screen 
+            name="CreateEvent" 
+            component={CreateEventScreen}
+            options={{ 
+              headerShown: false,
+              presentation: 'modal'
+            }}
+          />
+          <Stack.Screen 
+            name="Favorites" 
+            component={FavoritesScreen}
+            options={{ 
+              headerShown: false,
+              presentation: 'modal'
+            }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
